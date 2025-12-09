@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Pastelito</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: #ff4081;
+            text-shadow: 0 0 15px rgba(255, 64, 129, 0.6);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff80ab;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #ecf0f1;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #ff4081, #f50057);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.4);
+            background: linear-gradient(135deg, #ff79b0, #ff4081);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #9575cd, #7e57c2);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #b39ddb, #9575cd);
+        }
+        
+        textarea {
+            width: 100%;
+            max-width: 500px;
+            height: 150px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ff4081;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            margin: 20px 0;
+            resize: vertical;
+        }
+        
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            transform: rotate(45deg);
+            opacity: 0.7;
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        /* COLORES ROSAS BONITOS PARA LOS CORAZONES */
+        .heart.pink-1 {
+            background: linear-gradient(135deg, #ff4081, #f50057);
+        }
+        .heart.pink-1:before, .heart.pink-1:after {
+            background: linear-gradient(135deg, #ff4081, #f50057);
+        }
+        
+        .heart.pink-2 {
+            background: linear-gradient(135deg, #ff80ab, #ff4081);
+        }
+        .heart.pink-2:before, .heart.pink-2:after {
+            background: linear-gradient(135deg, #ff80ab, #ff4081);
+        }
+        
+        .heart.pink-3 {
+            background: linear-gradient(135deg, #f8bbd9, #f48fb1);
+        }
+        .heart.pink-3:before, .heart.pink-3:after {
+            background: linear-gradient(135deg, #f8bbd9, #f48fb1);
+        }
+        
+        .heart.pink-4 {
+            background: linear-gradient(135deg, #f06292, #ec407a);
+        }
+        .heart.pink-4:before, .heart.pink-4:after {
+            background: linear-gradient(135deg, #f06292, #ec407a);
+        }
+        
+        .heart.pink-5 {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+        }
+        .heart.pink-5:before, .heart.pink-5:after {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+        }
+        
+        .heart.pink-6 {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+        }
+        .heart.pink-6:before, .heart.pink-6:after {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+        }
+        
+        .heart.pink-7 {
+            background: linear-gradient(135deg, #ffc1cc, #ff85a2);
+        }
+        .heart.pink-7:before, .heart.pink-7:after {
+            background: linear-gradient(135deg, #ffc1cc, #ff85a2);
+        }
+        
+        .heart.pink-8 {
+            background: linear-gradient(135deg, #f4a5c7, #e87da6);
+        }
+        .heart.pink-8:before, .heart.pink-8:after {
+            background: linear-gradient(135deg, #f4a5c7, #e87da6);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(45deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(45deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Estilos para la galaxia */
+        #galaxy-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #0a0a1a 0%, #000000 100%);
+            z-index: 1;
+            display: none;
+            overflow: hidden;
+        }
+        
+        /* Estrellas titilantes */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 7s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff80ab, #ff4081);
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            z-index: 2;
+        }
+        
+        .particle:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(255, 64, 129, 0.8);
+            background: linear-gradient(135deg, #ffb6c1, #ff80ab);
+        }
+        
+        .particle.active {
+            animation: pulse 3s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 5px rgba(255, 64, 129, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 64, 129, 0.9); }
+            100% { box-shadow: 0 0 5px rgba(255, 64, 129, 0.5); }
+        }
+        
+        #content-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        #content-text {
+            max-width: 600px;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        #close-btn {
+            padding: 10px 20px;
+            background: rgba(255, 64, 129, 0.3);
+            border: 1px solid #ff4081;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        #close-btn:hover {
+            background: rgba(255, 64, 129, 0.5);
+        }
+        
+        .galaxy-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #ffeb3b, #ff9800);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #ff9800;
+            z-index: 1;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        
+        .galaxy-center:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 0 80px #ff9800;
+        }
+        
+        .galaxy-center.cracked {
+            background: radial-gradient(circle, #ff9800, #ff5722);
+            box-shadow: 0 0 60px #ff5722;
+        }
+        
+        .galaxy-center.broken {
+            background: radial-gradient(circle, #ff5722, #d32f2f);
+            box-shadow: 0 0 60px #d32f2f;
+        }
+        
+        #galaxy-title {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 24px;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(255, 64, 129, 0.7);
+            color: #ff80ab;
+        }
+        
+        .message {
+            background: rgba(255, 64, 129, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ff4081;
+        }
+        
+        .loading {
+            display: none;
+            margin: 20px 0;
+        }
+        
+        .loading-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff4081;
+            margin: 0 5px;
+            animation: loading 2s infinite ease-in-out;
+        }
+        
+        .loading-dot:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        
+        .loading-dot:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        
+        @keyframes loading {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.5); opacity: 0.5; }
+        }
+        
+        /* Estilos para el reproductor de música */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            width: 300px;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 64, 129, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .music-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .music-title {
+            font-size: 18px;
+            color: #ff80ab;
+            font-weight: bold;
+        }
+        
+        .music-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        
+        .music-toggle:hover {
+            transform: scale(1.2);
+        }
+        
+        .music-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .music-btn {
+            background: rgba(255, 64, 129, 0.3);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        
+        .music-btn:hover {
+            background: rgba(255, 64, 129, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .playlist {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .playlist-item {
+            padding: 8px 10px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        
+        .playlist-item:hover {
+            background: rgba(255, 64, 129, 0.3);
+        }
+        
+        .playlist-item.active {
+            background: rgba(255, 64, 129, 0.5);
+            border-left: 3px solid #ff4081;
+        }
+        
+        .add-music-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .add-music-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: white;
+        }
+        
+        .add-music-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .music-minimized {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 64, 129, 0.7);
+            cursor: pointer;
+            z-index: 20;
+            transition: all 0.5s ease;
+        }
+        
+        .music-minimized:hover {
+            background: rgba(255, 64, 129, 0.9);
+            transform: scale(1.1);
+        }
+        
+        .bottom-message {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            color: white;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 10px;
+            pointer-events: none;
+        }
+        
+        .bottom-message-content {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 64, 129, 0.5);
+            box-shadow: 0 0 10px rgba(255, 64, 129, 0.3);
+            backdrop-filter: blur(5px);
+            max-width: 80%;
+        }
+        
+        .secret-counter {
+            position: fixed;
+            top: 70px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 3;
+        }
+        
+        /* Corazones que caen cuando se muestra la galaxia */
+        .falling-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .falling-heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: falling 10s linear infinite;
+        }
+        
+        @keyframes falling {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .wish-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            text-shadow: 0 0 15px #4A90E2;
+            z-index: 100;
+            opacity: 0.8;
+            transition: opacity 1s ease;
+            text-align: center;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes de fondo con colores rosas -->
+    <div class="hearts" id="hearts-container"></div>
+    
+    <!-- Página de inicio -->
+    <div class="container">
+        <div id="page1" class="page active">
+            <h1>Hola mi pastelito ❤️</h1>
+            <p>Espero que estés teniendo un día maravilloso. Me encanta poder hacer cosas especiales para ti.</p>
+            <p>¿Cómo estás hoy?</p>
+            <button class="btn" id="btn-bien">Bien 😊</button>
+            <button class="btn btn-secondary" id="btn-mal">Mal 😔</button>
+        </div>
+        
+        <div id="page2" class="page">
+            <h2>Me alegro mi amor ❤️</h2>
+            <p>Me pone feliz saber que estás bien. Eres la persona más especial en mi vida y quiero que siempre estés así de bien.</p>
+            <p>Te amo más de lo que las palabras pueden expresar.</p>
+            <button class="btn" id="btn-continuar-bien">Continuar a la galaxia 🌌</button>
+        </div>
+        
+        <div id="page3" class="page">
+            <h2>¿Y eso qué tienes mi amor? 😔</h2>
+            <p>Cuéntame lo que sientes, quiero escucharte y apoyarte en todo lo que necesites.</p>
+            <textarea id="mensaje" placeholder="Escribe aquí lo que te preocupa o lo que sientes..."></textarea>
+            <div class="loading" id="loading">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            </div>
+            <button class="btn" id="btn-enviar">Enviar y continuar</button>
+        </div>
+        
+        <div id="page4" class="page">
+            <h2>Gracias por compartirlo conmigo ❤️</h2>
+            <div class="message">
+                <p>He recibido tu mensaje y lo guardaré en mi corazón.</p>
+                <p>Recuerda que estoy aquí para ti, pase lo que pase.</p>
+                <p>Te amo infinitamente, mi pastelito.</p>
+            </div>
+            <p>En unos segundos te llevaré a un lugar especial...</p>
+        </div>
+    </div>
+    
+    <!-- Galaxia -->
+    <div id="galaxy-container">
+        <div class="stars" id="stars-container"></div>
+        <div class="falling-hearts" id="falling-hearts-container"></div>
+        <div id="galaxy-title">Nuestra Galaxia de Recuerdos ❤️</div>
+        <div class="secret-counter" id="secret-counter" style="display: none;">
+            Clicks en el núcleo: <span id="click-count">0</span>
+        </div>
+        <div class="galaxy-center" id="galaxy-center"></div>
+        
+        <!-- Reproductor de música -->
+        <div class="music-player" id="music-player">
+            <div class="music-header">
+                <div class="music-title">Música Romántica</div>
+                <button class="music-toggle" id="music-toggle">−</button>
+            </div>
+            <div class="music-controls">
+                <button class="music-btn" id="prev-btn">⏮</button>
+                <button class="music-btn" id="play-btn">▶</button>
+                <button class="music-btn" id="next-btn">⏭</button>
+            </div>
+            <div class="playlist" id="playlist">
+                <!-- Las canciones se agregarán aquí dinámicamente -->
+            </div>
+            <div class="add-music-form">
+                <input type="text" class="add-music-input" id="song-url" placeholder="Pega el enlace de YouTube">
+                <button class="music-btn" id="add-song-btn">Agregar Canción</button>
+            </div>
+        </div>
+        
+        <div class="music-minimized" id="music-minimized">
+            ♫
+        </div>
+    </div>
+    
+    <div id="content-container">
+        <div id="content-text"></div>
+        <button id="close-btn">Cerrar</button>
+    </div>
+
+    <script>
+        // Inicializar EmailJS con tu Public Key
+        emailjs.init("9vU7pCsne2WyqPEzD");
+        
+        // Crear corazones flotantes con colores rosas bonitos
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartCount = 30;
+            
+            const pinkColors = [
+                'pink-1', 'pink-2', 'pink-3', 'pink-4', 
+                'pink-5', 'pink-6', 'pink-7', 'pink-8'
+            ];
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                
+                const colorClass = pinkColors[Math.floor(Math.random() * pinkColors.length)];
+                heart.classList.add(colorClass);
+                
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = 15 + Math.random() * 25;
+                const delay = Math.random() * 5;
+                const duration = 5 + Math.random() * 5;
+                
+                heart.style.left = `${left}%`;
+                heart.style.top = `${top}%`;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Crear corazones que caen en la galaxia
+        function createFallingHearts() {
+            const fallingContainer = document.getElementById('falling-hearts-container');
+            fallingContainer.innerHTML = '';
+            
+            const heartCount = 15;
+            const pinkColors = ['#ff4081', '#ff80ab', '#f8bbd9', '#f06292', '#e91e63', '#ffb6c1'];
+            const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '💞', '💝'];
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                const left = Math.random() * 100;
+                const color = pinkColors[Math.floor(Math.random() * pinkColors.length)];
+                
+                heart.style.left = `${left}%`;
+                heart.style.color = color;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.animationDuration = `${10 + Math.random() * 10}s`;
+                
+                fallingContainer.appendChild(heart);
+            }
+        }
+        
+        // Función para mostrar mensajes discretos en la parte inferior
+        function showBottomMessage(text, duration = 2000) {
+            const message = document.createElement('div');
+            message.className = 'bottom-message';
+            
+            const content = document.createElement('div');
+            content.className = 'bottom-message-content';
+            content.textContent = text;
+            
+            message.appendChild(content);
+            document.body.appendChild(message);
+            
+            // Mostrar
+            setTimeout(() => {
+                message.style.opacity = '1';
+            }, 10);
+            
+            // Ocultar después del tiempo especificado
+            setTimeout(() => {
+                message.style.opacity = '0';
+                setTimeout(() => {
+                    if (message.parentNode) {
+                        message.parentNode.removeChild(message);
+                    }
+                }, 300);
+            }, duration);
+        }
+        
+        // Navegación entre páginas
+        document.getElementById('btn-bien').addEventListener('click', function() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+        });
+        
+        document.getElementById('btn-mal').addEventListener('click', function() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+        });
+        
+        document.getElementById('btn-continuar-bien').addEventListener('click', function() {
+            showGalaxy();
+        });
+        
+        document.getElementById('btn-enviar').addEventListener('click', function() {
+            const mensaje = document.getElementById('mensaje').value;
+            if (mensaje.trim() === '') {
+                showBottomMessage('Por favor, escribe algo antes de continuar.');
+                return;
+            }
+            
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('btn-enviar').disabled = true;
+            
+            sendEmailWithEmailJS(mensaje);
+        });
+        
+        // Función para enviar email usando EmailJS
+        function sendEmailWithEmailJS(mensaje) {
+            const templateParams = {
+                to_email: 'k23547637@gmail.com',
+                from_name: 'Mi Pastelito',
+                message: mensaje,
+                date: new Date().toLocaleString()
+            };
+            
+            emailjs.send('service_9r1zvpk', 'template_nnc0ywk', templateParams)
+                .then(function(response) {
+                    console.log('Email enviado con éxito!', response.status, response.text);
+                    
+                    document.getElementById('page3').classList.remove('active');
+                    document.getElementById('page4').classList.add('active');
+                    
+                    setTimeout(showGalaxy, 8000);
+                }, function(error) {
+                    console.log('Error al enviar el email:', error);
+                    showBottomMessage('Hubo un error al enviar el mensaje. Pero lo guardaré localmente.');
+                    
+                    document.getElementById('page3').classList.remove('active');
+                    document.getElementById('page4').classList.add('active');
+                    setTimeout(showGalaxy, 8000);
+                })
+                .finally(() => {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('btn-enviar').disabled = false;
+                });
+        }
+        
+        // Variables para la galaxia
+        let particles = [];
+        const totalParticles = 100;
+        let currentMode = 'circles';
+        let transformationInterval;
+        let centerClickCount = 0;
+        let isCenterBroken = false;
+        let brokenCenterClicks = 0;
+        let particlesRestored = false;
+        
+        // Variables para el reproductor de música
+        let player;
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        let isMinimized = false;
+        
+        // Lista de canciones románticas
+        const songs = [
+            { 
+                title: "Perfect - Ed Sheeran", 
+                videoId: "2Vv-BfVoq4g"
+            },
+            { 
+                title: "All of Me - John Legend", 
+                videoId: "450p7goxZqg"
+            },
+            { 
+                title: "Thinking Out Loud - Ed Sheeran", 
+                videoId: "lp-EO5I60KA"
+            },
+            { 
+                title: "A Thousand Years - Christina Perri", 
+                videoId: "rtOvBOTyX00"
+            },
+            { 
+                title: "Say You Won't Let Go - James Arthur", 
+                videoId: "0yW7w8F2TVA"
+            },
+            { 
+                title: "La Vie En Rose - Louis Armstrong", 
+                videoId: "rqFzK6pTAqU"
+            },
+            { 
+                title: "You Are The Reason - Calum Scott", 
+                videoId: "ShZ978fBl6Y"
+            }
+        ];
+        
+        // Mostrar la galaxia
+        function showGalaxy() {
+            document.querySelector('.container').style.display = 'none';
+            document.getElementById('galaxy-container').style.display = 'block';
+            createStars();
+            createFallingHearts();
+            initGalaxy();
+            initMusicPlayer();
+        }
+        
+        // Crear estrellas titilantes
+        function createStars() {
+            const starsContainer = document.getElementById('stars-container');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = Math.random() * 3;
+                const delay = Math.random() * 5;
+                const duration = 5 + Math.random() * 7;
+                
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                star.style.animationDuration = `${duration}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Inicializar la galaxia
+        function initGalaxy() {
+            const particleContents = [
+                "Eres la persona más especial en mi vida",
+                "Tu sonrisa ilumina mis días",
+                "Te amo más de lo que las palabras pueden expresar",
+                "Eres mi razón para sonreír cada día",
+                "Contigo quiero envejecer",
+                "Eres mi pastelito favorito",
+                "Mi corazón late por ti",
+                "Eres mi sueño hecho realidad",
+                "No hay nadie como tú en el mundo",
+                "Eres mi persona favorita",
+                "Amo cada momento a tu lado",
+                "Eres mi mayor bendición",
+                "Tu amor me hace mejor persona",
+                "Eres mi refugio seguro",
+                "Amo tu forma de ser",
+                "Eres lo mejor que me ha pasado",
+                "Tu amor es mi fortaleza",
+                "Eres mi media naranja",
+                "Amo todo de ti",
+                "Eres mi razón de ser",
+                "Contigo el mundo es mejor",
+                "Eres mi pensamiento favorito",
+                "Amo despertar a tu lado",
+                "Eres mi felicidad completa",
+                "Tu amor es mi combustible",
+                "Eres mi lugar favorito",
+                "Amo tu corazón bondadoso",
+                "Eres mi paz interior",
+                "Tu amor me llena de vida",
+                "Eres mi inspiración diaria",
+                "Amo tu forma de amarme",
+                "Eres mi compañero de vida",
+                "Tu amor es mi mayor tesoro",
+                "Eres mi confidente",
+                "Amo nuestra conexión",
+                "Eres mi mejor amigo",
+                "Tu amor me da fuerza",
+                "Eres mi motivo para mejorar",
+                "Amo nuestra complicidad",
+                "Eres mi apoyo incondicional",
+                "Tu amor me hace feliz",
+                "Eres mi destino",
+                "Amo cada detalle de ti",
+                "Eres mi complemento perfecto",
+                "Tu amor es eterno para mí",
+                "Eres mi luz en la oscuridad",
+                "Amo tu forma de cuidarme",
+                "Eres mi hogar",
+                "Tu amor me transforma",
+                "Eres mi prioridad siempre",
+                "Amo tu ternura",
+                "Eres mi equilibrio",
+                "Tu amor me completa",
+                "Eres mi aventura favorita",
+                "Amo tu inteligencia",
+                "Eres mi confidente",
+                "Tu amor me motiva",
+                "Eres mi paz mental",
+                "Amo tu sentido del humor",
+                "Eres mi compañía perfecta",
+                "Tu amor me da alas",
+                "Eres mi sueño cumplido",
+                "Amo tu honestidad",
+                "Eres mi fortuna",
+                "Tu amor me rejuvenece",
+                "Eres mi melodía favorita",
+                "Amo tu generosidad",
+                "Eres mi roca firme",
+                "Tu amor me eleva",
+                "Eres mi vitamina diaria",
+                "Amo tu paciencia",
+                "Eres mi estrella guía",
+                "Tu amor me embellece",
+                "Eres mi dosis de felicidad",
+                "Amo tu creatividad",
+                "Eres mi descanso",
+                "Tu amor me energiza",
+                "Eres mi mundo completo",
+                "Amo tu sensibilidad",
+                "Eres mi sorpresa diaria",
+                "Tu amor me da propósito",
+                "Eres mi mejor regalo",
+                "Amo tu valentía",
+                "Eres mi confidente",
+                "Tu amor me cura",
+                "Eres mi musa inspiradora",
+                "Amo tu autenticidad",
+                "Eres mi puerto seguro",
+                "Tu amor me renueva",
+                "Eres mi alegría constante",
+                "Amo tu forma de verme",
+                "Eres mi compañero de sueños",
+                "Tu amor me da confianza",
+                "Eres mi historia favorita",
+                "Amo tu presencia",
+                "Eres mi eterno aprendizaje",
+                "Tu amor me da paz",
+                "Eres mi razón para todo"
+            ];
+
+            const galaxyContainer = document.getElementById('galaxy-container');
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const maxDistance = Math.min(centerX, centerY) * 0.9;
+            
+            // Limpiar partículas anteriores
+            particles.forEach(p => {
+                if (p.element && p.element.parentNode) {
+                    p.element.parentNode.removeChild(p.element);
+                }
+            });
+            particles = [];
+            
+            // Configurar el evento click del núcleo
+            const galaxyCenter = document.getElementById('galaxy-center');
+            galaxyCenter.addEventListener('click', handleCenterClick);
+            
+            // Crear círculos concéntricos con partículas
+            const circles = [
+                { radius: maxDistance * 0.25, count: 20, speed: 0.0003 },
+                { radius: maxDistance * 0.4, count: 25, speed: 0.0002 },
+                { radius: maxDistance * 0.55, count: 30, speed: 0.00015 },
+                { radius: maxDistance * 0.7, count: 25, speed: 0.0001 }
+            ];
+            
+            let particleIndex = 0;
+            
+            circles.forEach((circle, circleIndex) => {
+                for (let i = 0; i < circle.count && particleIndex < totalParticles; i++, particleIndex++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    const angle = (i / circle.count) * 2 * Math.PI;
+                    const size = 15 + (1 - (circleIndex / circles.length)) * 15;
+                    
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.textContent = particleIndex + 1;
+                    
+                    particle.addEventListener('click', function() {
+                        showContent(particleIndex, particleContents);
+                    });
+                    
+                    galaxyContainer.appendChild(particle);
+                    
+                    particles.push({
+                        element: particle,
+                        index: particleIndex,
+                        circleIndex: circleIndex,
+                        circleRadius: circle.radius,
+                        circleSpeed: circle.speed,
+                        angle: angle,
+                        size: size,
+                        x: centerX + Math.cos(angle) * circle.radius,
+                        y: centerY + Math.sin(angle) * circle.radius,
+                        starX: 0,
+                        starY: 0,
+                        starSpeedX: (Math.random() - 0.5) * 0.2,
+                        starSpeedY: (Math.random() - 0.5) * 0.2,
+                        spiralAngle: angle,
+                        spiralRadius: circle.radius,
+                        spiralSpeed: 0.0008
+                    });
+                }
+            });
+            
+            // Iniciar animación de partículas
+            animateParticles();
+            
+            // Iniciar ciclo de transformación
+            startTransformationCycle();
+            
+            // Añadir evento para cerrar contenido
+            document.getElementById('close-btn').addEventListener('click', function() {
+                document.getElementById('content-container').style.display = 'none';
+            });
+        }
+        
+        // Manejar clics en el núcleo (simplificado)
+        function handleCenterClick() {
+            const galaxyCenter = document.getElementById('galaxy-center');
+            
+            // Si el núcleo ya está roto
+            if (isCenterBroken) {
+                brokenCenterClicks++;
+                
+                // Después de 2 clicks, restaurar las partículas
+                if (brokenCenterClicks === 2 && !particlesRestored) {
+                    restoreParticles();
+                    particlesRestored = true;
+                    showBottomMessage("¡Las partículas han regresado!");
+                } 
+                // Si ya se restauraron, no hacer nada más
+                else if (brokenCenterClicks > 2 && particlesRestored) {
+                    return;
+                } 
+                // Primer click después de roto
+                else if (brokenCenterClicks === 1) {
+                    showBottomMessage("El núcleo está roto...");
+                }
+                return;
+            }
+            
+            // Código para antes de romperse
+            centerClickCount++;
+            document.getElementById('secret-counter').style.display = 'block';
+            document.getElementById('click-count').textContent = centerClickCount;
+            
+            if (centerClickCount === 3) {
+                galaxyCenter.classList.add('cracked');
+                showBottomMessage('¡Cuidado! El núcleo se está debilitando...');
+            } else if (centerClickCount === 6) {
+                showBottomMessage('¡Protección activada!');
+            } else if (centerClickCount === 9) {
+                galaxyCenter.classList.remove('cracked');
+                galaxyCenter.classList.add('broken');
+                isCenterBroken = true;
+                document.getElementById('secret-counter').innerHTML = '¡Núcleo roto!';
+                
+                // Ocultar partículas y mostrar mensaje
+                hideParticlesForWish();
+            }
+        }
+        
+        // Función para ocultar partículas y mostrar mensaje
+        function hideParticlesForWish() {
+            // Ocultar partículas
+            particles.forEach(p => {
+                p.element.style.display = 'none';
+            });
+            
+            // Crear mensaje temporal
+            const message = document.createElement('div');
+            message.id = 'wish-message';
+            message.className = 'wish-message';
+            message.textContent = 'pide un deseo';
+            document.getElementById('galaxy-container').appendChild(message);
+            
+            // Hacer que el mensaje desaparezca después de 5 segundos
+            setTimeout(() => {
+                message.style.opacity = '0';
+                setTimeout(() => {
+                    if (message.parentNode) {
+                        message.remove();
+                    }
+                }, 1000);
+            }, 5000);
+        }
+        
+        // Función para restaurar las partículas después de romper el núcleo
+        function restoreParticles() {
+            // Remover mensaje "pide un deseo" si existe
+            const wishMessage = document.getElementById('wish-message');
+            if (wishMessage) {
+                wishMessage.remove();
+            }
+            
+            // Mostrar las partículas con animación
+            particles.forEach(p => {
+                p.element.style.display = 'block';
+            });
+            
+            // Reiniciar el ciclo de transformación
+            currentMode = 'circles';
+            startTransformationCycle();
+            
+            // Reiniciar animación de partículas
+            animateParticles();
+        }
+        
+        // Iniciar ciclo de transformación
+        function startTransformationCycle() {
+            let inStarsMode = false;
+            
+            transformationInterval = setInterval(() => {
+                if (!inStarsMode && !isCenterBroken) {
+                    transitionToStars();
+                    inStarsMode = true;
+                    showBottomMessage("Transformándose en estrellas dispersas...");
+                } else if (!isCenterBroken) {
+                    transitionToSpiral();
+                    inStarsMode = false;
+                    showBottomMessage("Formando espiral desde el núcleo...");
+                    
+                    setTimeout(() => {
+                        if (!isCenterBroken) {
+                            transitionToCircles();
+                        }
+                    }, 10000);
+                }
+            }, inStarsMode ? 12000 : 7000);
+        }
+        
+        // Transición a modo estrellas
+        function transitionToStars() {
+            if (isCenterBroken) return;
+            
+            currentMode = 'stars';
+            
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const maxDistance = Math.min(centerX, centerY) * 1.5;
+            
+            particles.forEach(particle => {
+                const angle = Math.random() * 2 * Math.PI;
+                const distance = 150 + Math.random() * (maxDistance - 150);
+                
+                particle.starX = centerX + Math.cos(angle) * distance;
+                particle.starY = centerY + Math.sin(angle) * distance;
+                particle.starSpeedX = (Math.random() - 0.5) * 0.08;
+                particle.starSpeedY = (Math.random() - 0.5) * 0.08;
+                particle.starTransitionTime = 0;
+                particle.starTransitionDuration = 2500 + Math.random() * 1500;
+            });
+        }
+        
+        // Transición a modo espiral
+        function transitionToSpiral() {
+            if (isCenterBroken) return;
+            
+            currentMode = 'spiral';
+            
+            particles.forEach((particle, index) => {
+                particle.spiralAngle = (index / totalParticles) * 2 * Math.PI * 5;
+                particle.spiralRadius = 80 + (index / totalParticles) * Math.min(window.innerWidth, window.innerHeight) * 0.4;
+                particle.spiralSpeed = 0.0006 + (index % 3) * 0.0002;
+                particle.spiralTime = 0;
+            });
+        }
+        
+        // Transición a modo círculos
+        function transitionToCircles() {
+            if (isCenterBroken) return;
+            
+            currentMode = 'circles';
+        }
+        
+        // Animación de partículas
+        function animateParticles() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            particles.forEach(particle => {
+                if (currentMode === 'circles') {
+                    particle.angle += particle.circleSpeed;
+                    particle.x = centerX + Math.cos(particle.angle) * particle.circleRadius;
+                    particle.y = centerY + Math.sin(particle.angle) * particle.circleRadius;
+                } 
+                else if (currentMode === 'stars') {
+                    if (particle.starTransitionTime < particle.starTransitionDuration) {
+                        particle.starTransitionTime += 16;
+                        const progress = Math.min(1, particle.starTransitionTime / particle.starTransitionDuration);
+                        const easeProgress = 1 - Math.pow(1 - progress, 3);
+                        
+                        particle.x = particle.x + (particle.starX - particle.x) * easeProgress;
+                        particle.y = particle.y + (particle.starY - particle.y) * easeProgress;
+                    } else {
+                        particle.x = particle.starX;
+                        particle.y = particle.starY;
+                        
+                        particle.starX += particle.starSpeedX;
+                        particle.starY += particle.starSpeedY;
+                        
+                        const margin = 150;
+                        if (particle.starX < margin || particle.starX > window.innerWidth - margin) {
+                            particle.starSpeedX *= -1;
+                        }
+                        if (particle.starY < margin || particle.starY > window.innerHeight - margin) {
+                            particle.starSpeedY *= -1;
+                        }
+                    }
+                }
+                else if (currentMode === 'spiral') {
+                    particle.spiralTime += 16;
+                    const progress = Math.min(1, particle.spiralTime / 4000);
+                    const easeProgress = 1 - Math.pow(1 - progress, 3);
+                    
+                    const targetX = centerX + Math.cos(particle.spiralAngle) * particle.spiralRadius;
+                    const targetY = centerY + Math.sin(particle.spiralAngle) * particle.spiralRadius;
+                    
+                    if (progress < 1) {
+                        particle.x = particle.x + (targetX - particle.x) * easeProgress;
+                        particle.y = particle.y + (targetY - particle.y) * easeProgress;
+                    } else {
+                        particle.spiralAngle += particle.spiralSpeed;
+                        particle.x = centerX + Math.cos(particle.spiralAngle) * particle.spiralRadius;
+                        particle.y = centerY + Math.sin(particle.spiralAngle) * particle.spiralRadius;
+                    }
+                }
+                
+                particle.element.style.left = `${particle.x - particle.size/2}px`;
+                particle.element.style.top = `${particle.y - particle.size/2}px`;
+            });
+            
+            requestAnimationFrame(animateParticles);
+        }
+        
+        // Inicializar el reproductor de música
+        function initMusicPlayer() {
+            const tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+            
+            renderPlaylist();
+            
+            document.getElementById('play-btn').addEventListener('click', togglePlay);
+            document.getElementById('prev-btn').addEventListener('click', prevSong);
+            document.getElementById('next-btn').addEventListener('click', nextSong);
+            document.getElementById('add-song-btn').addEventListener('click', addSong);
+            document.getElementById('music-toggle').addEventListener('click', toggleMusicPlayer);
+            document.getElementById('music-minimized').addEventListener('click', toggleMusicPlayer);
+        }
+        
+        // Renderizar la lista de reproducción
+        function renderPlaylist() {
+            const playlist = document.getElementById('playlist');
+            playlist.innerHTML = '';
+            
+            songs.forEach((song, index) => {
+                const item = document.createElement('div');
+                item.className = 'playlist-item';
+                if (index === currentSongIndex) {
+                    item.classList.add('active');
+                }
+                item.textContent = `${index + 1}. ${song.title}`;
+                item.addEventListener('click', () => playSong(index));
+                playlist.appendChild(item);
+            });
+        }
+        
+        // Función para crear el reproductor de YouTube
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: songs[currentSongIndex].videoId,
+                playerVars: {
+                    'playsinline': 1,
+                    'controls': 0,
+                    'disablekb': 1,
+                    'enablejsapi': 1,
+                    'modestbranding': 1,
+                    'showinfo': 0
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+        
+        // Cuando el reproductor está listo
+        function onPlayerReady(event) {
+            console.log('Reproductor de YouTube listo');
+        }
+        
+        // Cuando cambia el estado del reproductor
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                nextSong();
+            }
+        }
+        
+        // Reproducir o pausar la canción
+        function togglePlay() {
+            if (!player) return;
+            
+            if (isPlaying) {
+                player.pauseVideo();
+                document.getElementById('play-btn').textContent = '▶';
+            } else {
+                player.playVideo();
+                document.getElementById('play-btn').textContent = '⏸';
+            }
+            isPlaying = !isPlaying;
+        }
+        
+        // Reproducir una canción específica
+        function playSong(index) {
+            if (!player) return;
+            
+            currentSongIndex = index;
+            player.loadVideoById(songs[index].videoId);
+            isPlaying = true;
+            document.getElementById('play-btn').textContent = '⏸';
+            renderPlaylist();
+        }
+        
+        // Canción anterior
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            playSong(currentSongIndex);
+        }
+        
+        // Siguiente canción
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            playSong(currentSongIndex);
+        }
+        
+        // Agregar una nueva canción
+        function addSong() {
+            const urlInput = document.getElementById('song-url');
+            const url = urlInput.value.trim();
+            
+            if (!url) {
+                showBottomMessage('Por favor, ingresa un enlace de YouTube');
+                return;
+            }
+            
+            const videoId = extractYouTubeId(url);
+            
+            if (!videoId) {
+                showBottomMessage('El enlace de YouTube no es válido');
+                return;
+            }
+            
+            songs.push({
+                title: `Canción Personalizada ${songs.length + 1}`,
+                videoId: videoId
+            });
+            
+            renderPlaylist();
+            urlInput.value = '';
+            showBottomMessage('Canción agregada correctamente');
+        }
+        
+        // Extraer el ID de un enlace de YouTube
+        function extractYouTubeId(url) {
+            const regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[7].length === 11) ? match[7] : false;
+        }
+        
+        // Minimizar/maximizar el reproductor
+        function toggleMusicPlayer() {
+            const player = document.getElementById('music-player');
+            const minimized = document.getElementById('music-minimized');
+            
+            if (isMinimized) {
+                player.style.display = 'block';
+                minimized.style.display = 'none';
+            } else {
+                player.style.display = 'none';
+                minimized.style.display = 'flex';
+            }
+            
+            isMinimized = !isMinimized;
+        }
+        
+        // Mostrar contenido de la partícula
+        function showContent(index, contents) {
+            const contentContainer = document.getElementById('content-container');
+            const contentText = document.getElementById('content-text');
+            
+            contentText.textContent = contents[index];
+            contentContainer.style.display = 'flex';
+        }
+        
+        // Inicializar la página
+        window.addEventListener('load', function() {
+            createHearts();
+        });
+        
+        // Limpiar intervalos al salir de la página
+        window.addEventListener('beforeunload', function() {
+            if (transformationInterval) {
+                clearInterval(transformationInterval);
+            }
+        });
+    </script>
+</body>
+</html>
